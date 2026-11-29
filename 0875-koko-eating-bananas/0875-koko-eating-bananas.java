@@ -1,32 +1,34 @@
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
-        int n = piles.length;
-        int max = 0;
-        for(int pile : piles) max = pile > max ? pile : max;
+        // n-> 10^4
+        long min = 1, max = 0;
+        for(int pile : piles) max = Math.max(max, pile);
 
-        int si = 1, ei = max;
-        int ans = 0;
-        while(si <= ei){
-            int mid = (si + (ei - si)/2);
-            long cs = help(piles, mid);
+        long low = min, high = max, ans = 0;
 
-            if(cs > h){
-                si = mid+1;
+        while(low <= high){
+            long mid = low + (high-low)/2;
+            long k = bs(mid, piles);
+
+            // koko took more hours -> she should eat fast/more
+            if(k > h){
+                low = mid+1;
             }
+            // koko finished early -> valid ans + she can try to eat even slowly
             else{
+                high = mid-1;
                 ans = mid;
-                ei = mid-1;
             }
         }
-        return ans;
-        
+        return (int)ans;
     }
-    
-    public long help(int nums[], int curr){
-        long cs = 0;
-        for(int num : nums){
-            cs += (num + curr-1)/curr;
+
+    public long bs(long mid, int piles[]){
+        long taken = 0;
+        for(int pile : piles){
+            long curr = pile;
+            taken += (long)Math.ceil((double)curr / mid);
         }
-        return cs;
+        return taken;
     }
 }
