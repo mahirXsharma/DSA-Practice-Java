@@ -1,52 +1,40 @@
 class Solution {
     public int orangesRotting(int[][] grid) {
-        int m = grid.length, n = grid[0].length;
+        
+        int dirs[][] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        // n -> 10 m->10
+        int n = grid.length, m = grid[0].length, fo = 0;
         Queue<int[]> q = new ArrayDeque<>();
-        int ans = 0;
-        int count = 0;
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (grid[i][j] == 1)
-                    ans++;
-                if (grid[i][j] == 2)
-                    q.add(new int[] { i, j });
+        for(int i=0; i<n; i++){
+            for(int j=0; j<m; j++){
+                if(grid[i][j] == 2) q.add(new int[]{i, j});
+                if(grid[i][j] == 1) fo++;
             }
         }
-        while (!q.isEmpty()) {
+        if(fo == 0) return 0;
+        int ans  = 0;
+        while(!q.isEmpty()){
             int size = q.size();
-            for (int p = 0; p < size; p++) {
-                int[] arr = q.poll();
-                int i = arr[0], j = arr[1];
-                // top 
-                if (i - 1 >= 0 && grid[i - 1][j] == 1) {
-                    grid[i - 1][j] = 2;
-                    q.add(new int[] { i - 1, j });
-                    ans--;
-                }
-                // bottom
-                if (i + 1 < m && grid[i + 1][j] == 1) {
-                    grid[i + 1][j] = 2;
-                    q.add(new int[] { i + 1, j });
-                    ans--;
-                }
-                // right
-                if (j + 1 < n && grid[i][j + 1] == 1) {
-                    grid[i][j + 1] = 2;
-                    q.add(new int[] { i, j + 1 });
-                    ans--;
-                }
-                // left
-                if (j - 1 >= 0 && grid[i][j - 1] == 1) {
-                    grid[i][j - 1] = 2;
-                    q.add(new int[] { i, j - 1 });
-                    ans--;
+            if(fo == 0) break;
+            for(int i=0; i<size; i++){
+                int curr[] = q.poll();
+                for(int dir[] : dirs){
+                    int nextR = curr[0] + dir[0];
+                    int nextC = curr[1] + dir[1];
+
+                    if(nextR<n && nextC < m && nextR >=0 && nextC >=0){
+                        int tar = grid[nextR][nextC];
+                        if(tar == 1){
+                            fo--;
+                            grid[nextR][nextC] = 2;
+                            q.add(new int[] {nextR, nextC});
+                        }
+                    }
                 }
             }
-            if(!q.isEmpty())count++;
+            ans++;
         }
-        if (ans != 0) return -1;
-        return count;
 
+        return fo == 0 ? ans : -1;
     }
-
 }
