@@ -27,7 +27,7 @@ class Solution {
         long taken = 0;
         for(int pile : piles){
             long curr = pile;
-            taken += (long)Math.ceil((double)curr / mid);
+            taken += (curr + mid - 1) / mid;
         }
         return taken;
     }
