@@ -1,19 +1,20 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
-        List<List<Integer>> result = new ArrayList<>();
-        List<Integer> subList = new ArrayList<>();
-        helper(nums, result, 0, subList);
-        return result;
+        // classic backtracking
+        List<List<Integer>> ans = new ArrayList<>();
+        dfs(ans, new ArrayList<>(), nums, 0);
+        return ans;
     }
 
-    public void helper(int arr[], List<List<Integer>> list, int i, List<Integer> subList ){
-        if( i == arr.length ){
-            list.add(new ArrayList<>(subList));
-            return ;
+    public void dfs(List<List<Integer>> ans, List<Integer> curr, int nums[], int i){
+        if(i == nums.length){
+            ans.add(new ArrayList<>(curr));
+            return;
         }
-        subList.add(arr[i]);
-        helper(arr, list, i+1, subList);
-        subList.remove(subList.size() - 1);
-        helper(arr, list, i+1, subList);
+        // take the curr number or leave it
+        curr.add(nums[i]);
+        dfs(ans, curr, nums, i+1);
+        curr.remove(curr.size() - 1);
+        dfs(ans, curr, nums, i+1);
     }
 }
